@@ -1,11 +1,11 @@
 /* Общий контейнер */
 body {
-  zoom: 0.8;
+  zoom: 0.9;
 }
 
-@supports not (zoom: 0.8) {
+@supports not (zoom: 0.9) {
   html {
-    transform: scale(0.8);
+    transform: scale(0.9);
     transform-origin: top center;
   }
 }
