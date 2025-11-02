@@ -1,0 +1,236 @@
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem 8rem 3rem;
+  overflow-y: auto;
+  padding-bottom: 100px;
+  scroll-behavior: smooth;
+}
+
+.search-page {
+  color: #fff;
+  padding: 0rem 3rem 8rem 2rem;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+.search-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  border-radius: 2rem;
+  background-color: #1e1e1e;
+  color: #fff;
+  border: none;
+  outline: none;
+  margin-bottom: 3rem;
+  font-size: 1.2rem;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  background-color: #2a2a2a;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* === Артисты === */
+.search-artists {
+  margin-bottom: 3rem;
+  text-decoration: none;
+}
+
+.search-artists h2 {
+  text-decoration: none;
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  
+}
+
+.search-artists-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.artist-card-search {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.artist-card-search img {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.artist-card-search:hover img {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+}
+
+.artist-name-search {
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-align: center;
+  margin-top: 0.5rem;
+  color: #fff;
+    text-decoration: none;
+}
+
+/* === Треки === */
+.search-tracks h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.search-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.track-card-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.track-card-search img {
+  width: 10rem;
+  height: 10rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.track-card-search:hover img {
+  transform: scale(1.07);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.track-name-search {
+  margin: 0.25rem 0;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.track-artist-search {
+  font-size: 1rem;
+  color: #aaa;
+  text-align: center;
+}
+
+/* === Пустой результат поиска === */
+.search-empty {
+  margin-top: 2rem;
+  color: #ffffff;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* === Адаптивная сетка === */
+@media (max-width: 1280px) {
+  .search-artists-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .search-tracks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .search-artists-grid,
+  .search-tracks-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* Сетка альбомов */
+.search-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.search-albums h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+@media (min-width: 640px) {
+  .search-albums-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .search-albums-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .search-albums-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.album-card-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.album-card-search:hover {
+  transform: scale(1.05);
+}
+
+.album-cover-search {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 0.5rem;
+}
+
+.album-title-search {
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.album-artist-search {
+  font-size: 0.9rem;
+  color: #aaa;
+  text-align: center;
+}
+
+.albumsart-page-title {
+  margin-top: 25px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}

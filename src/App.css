@@ -1,0 +1,626 @@
+/* Общий контейнер */
+.app-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #1c1c1c, #353333, #1c1c1c);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Левый сайдбар */
+.app-container > aside:first-of-type {
+  width: 230px;
+  background-color: #111;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Список меню */
+.left-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+}
+
+/* Стили для NavLink внутри списка */
+.left-sidebar .menu-item a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Hover эффект */
+.left-sidebar .menu-item a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Активная ссылка, если используешь NavLink */
+.left-sidebar .menu-item a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+/* Центральная часть */
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem 8rem 3rem;
+  overflow-y: auto;
+  padding-bottom: 100px;
+  scroll-behavior: smooth;
+}
+
+.page-title {
+  font-size: 2.8rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+/* Список треков */
+.tracks-list {
+  display: grid;
+  gap: 15px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: background 0.2s;
+}
+
+.track-card:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.track-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.track-info h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.track-info p {
+  font-size: 17px;
+  color: #aaa;
+}
+
+/* Правый сайдбар */
+.right-sidebar {
+  width: 300px;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  padding: 30px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.right-sidebar .track-image-container {
+  width: 260px;
+  height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-sidebar .track-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.track-title {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.track-artist {
+  font-size: 15px;
+  color: #ccc;
+}
+
+.no-track {
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Скрываем скроллбар */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+/* Если трек не выбран */
+.empty-sidebar {
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.music-icon {
+  color: #ffffff;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.empty-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ccc;
+  text-shadow: 0 0 10px rgba(29, 185, 84, 0.5);
+}
+
+/* Анимации */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Контейнер кнопок управления */
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Общий стиль кнопок */
+.player-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, color 0.2s;
+}
+
+.player-button:hover {
+  transform: scale(1.15);
+  color: #e0e0e0;
+}
+
+.player-button.play-pause {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+
+.player-button.repeat.inactive {
+  opacity: 0.5;
+}
+
+.artist-image {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.artist-image:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.flex.flex-col.items-center.bg-neutral-900.p-4.rounded-2xl {
+  background: none !important;
+  box-shadow: none !important;
+  padding: 1.7rem !important;
+  transition: transform 0.25s ease;
+}
+
+.flex.flex-col.items-center.bg-neutral-900.p-4.rounded-2xl:hover {
+  transform: scale(1.03);
+  background: none !important;
+}
+
+.font-semibold.capitalize.mb-1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.2rem;
+  text-align: center;
+  color: #fff;
+}
+
+.p-6.text-white {
+  padding-top: 0rem !important;
+}
+
+.main-content {
+  overflow-y: auto;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 5px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background-color: #fff;
+  border-radius: 5px;
+  border: 2px solid #1e1e1e;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background-color: #ccc;
+}
+
+/* Firefox */
+.main-content {
+  scrollbar-color: #fff #1e1e1e;
+  scrollbar-width: thin;
+}
+
+/* Пустая страница */
+.liked-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  color: #b3b3b3;
+}
+
+.liked-empty-icon {
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.empty-p{
+  font-size: 24px;
+  color: #b3b3b3;
+}
+
+.track-card {
+  position: relative;
+  padding: 8px;
+}
+
+.track-image {
+  object-fit: cover;
+}
+
+.track-info {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 32px;
+  right: 20px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background-color: #1f1f1f;
+  color: #e5e5e5;
+  font-weight: 500;
+  transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.05);
+  background-color: #333333;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.favorite-btn.favorite-active {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
+}
+
+.favorite-btn span {
+  display: inline-block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.favorite-btn.favorite-active span {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 20px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.back-button:hover {
+  color: #fff;
+}
+
+/* Ссылка на артиста в треке */
+.track-artist-search-link {
+  color: #aaa;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.track-artist-search-link:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+button.active-shuffle svg {
+  color: #ffffff;
+  transform: rotate(15deg);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+button.active-shuffle:hover svg {
+  transform: rotate(0deg);
+}
+
+/* Подсветка текущего трека белым */
+.track-card.playing {
+  background-color: #ffffff20;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  transform: scale(1.01);
+  transition: all 0.3s ease;
+}
+
+/* Для плавного свечения (опционально) */
+.track-card.playing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  animation: pulseGlow 2s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 255, 255, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+}
+
+/* Для корректной работы ::after */
+.track-card { position: relative; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 70px;
+  font-size: 1.5rem;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Горизонтальная прокрутка (рекомендованные) */
+.recommendations-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.recommendations-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Карточки в горизонтальном списке */
+.recommendation-card {
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-top: 10px;
+  min-width: 220px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: visible;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recommendation-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  z-index: 2;
+}
+
+.welcome-banner.smooth {
+  position: relative;
+  background: linear-gradient(135deg, #f9f9f9, #f3f3f3, #ffffff);
+  border-radius: 22px;
+  padding: 40px 50px;
+  margin-bottom: 50px;
+  color: #111;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.05),
+              0 0 80px rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  animation: fadeIn 1.2s ease-in-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.welcome-banner.smooth:hover {
+  transform: scale(1.015);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.1),
+              0 0 90px rgba(255, 255, 255, 0.08);
+}
+
+.welcome-banner.smooth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(0, 0, 0, 0.06), transparent 60%);
+  pointer-events: none;
+}
+
+/* Текст */
+.welcome-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Кнопка */
+.welcome-btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.welcome-btn:hover {
+  transform: scale(1.05);
+  background: #8f1db9;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(120, 29, 185, 0.4);
+}
+
+/* Горизонтальный скролл */
+.recommendations-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+
+.recommendations-scroll::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+/* Карточка рекомендаций */
+.recommendation-card {
+  min-width: 220px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: visible;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.recommendation-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+/* Подсветка текущего трека */
+.recommendation-card.playing {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid #ffffff50;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+}
+
+.recommendation-card.playing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  animation: pulseGlow 2s infinite ease-in-out;
+  z-index: -1;
+}
+
+/* Для корректной работы ::after */
+.recommendation-card { position: relative; }
+
+/* Анимация свечения */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 255, 255, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+}

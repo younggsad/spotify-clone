@@ -1,0 +1,213 @@
+.album-page-container {
+  padding: 20px 20px 20px;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+.album-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.album-header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.album-cover {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.album-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.album-year {
+  font-size: 1.2rem;
+  color: #aaa;
+}
+
+.album-play-btn {
+  margin-top: 1rem;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  background-color: #252525;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+.album-play-btn:hover {
+  transform: scale(1.05);
+  background-color: #2a2a2a;
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.1);
+}
+
+.back-button {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 20px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: #fff;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  background-color: #2a2a2a;
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition: background 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+
+.track-card:hover {
+  background-color: #434343;
+  transform: translateY(-2px);
+}
+
+.track-number {
+  width: 30px;
+  text-align: center;
+  color: #fff;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.track-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 16px;
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.track-name {
+  color: #fff;
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+
+.track-artist {
+  color: #ccc;
+  font-size: 1.2rem; 
+  margin-top: 4px;
+}
+
+.track-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 10px;
+}
+
+.track-duration {
+  color: #aaa;
+  margin-right: 10px;
+  font-size: 1.2rem !important;
+}
+
+.remove-btn {
+  cursor: pointer;
+  margin-right: 20px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.remove-btn:hover {
+  opacity: 1;
+}
+
+.no-tracks {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 40px;
+  text-align: center;
+  justify-content: center;
+}
+
+.albumsart-page-title {
+  margin-top: 25px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.no-albums {
+  color: #ffffff;
+  display: flex;
+  font-size: 20px;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 40px;
+  text-align: center;
+  justify-content: center;
+}
+
+.album-artist {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.album-link:hover {
+  transform: scale(1.03);
+  background-color: #333;
+  color: #fff;
+}
+
+.album-link {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, background 0.2s;
+  display: block;
+}
+
+.empty-text {
+  color: #fff !important;
+  font-size: 1.3rem !important;
+  text-align: center !important;
+  margin: 2px 0 20px 0px !important;
+  line-height: 1.5 !important;
+}

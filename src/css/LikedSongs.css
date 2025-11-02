@@ -1,0 +1,213 @@
+.liked-title{
+  margin-bottom: 20px;
+  font-size: 42px;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  background-color: #252525;
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition: background 0.25s;
+  cursor: pointer;
+}
+
+.track-card:hover {
+  background-color: #2a2a2a;
+  transform: translateY(-2px);
+  transition: all 0.25s ease;
+}
+
+.track-number {
+  width: 24px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.track-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 16px;
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.track-name {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.track-artist {
+  color: #f0f0f0;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.no-tracks {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 40px;
+  text-align: center;
+  justify-content: center;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 32px;
+  right: 20px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background-color: #1f1f1f;
+  color: #e5e5e5;
+  font-weight: 500;
+  transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.05);
+  background-color: #333333;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.favorite-btn.favorite-active {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
+}
+
+.favorite-btn span {
+  display: inline-block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.favorite-btn.favorite-active span {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.liked-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  color: #b3b3b3;
+}
+
+.liked-empty-icon {
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.empty-p{
+  font-size: 24px;
+  color: #b3b3b3;
+}
+
+.albums-page-container {
+  padding: 10px 20px 20px;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  min-height: 50vh;
+  scroll-behavior: smooth;
+}
+
+.albums-page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .albums-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .albums-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .albums-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.albums-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1f1f1f;
+  padding: 1rem;
+  border-radius: 20px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: #fff;
+}
+
+.albums-card:hover {
+  transform: scale(1.03);
+  background-color: #2a2a2a;
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.05);
+}
+
+.albums-cover {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.albums-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.albums-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.albums-artist {
+  font-size: 0.95rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

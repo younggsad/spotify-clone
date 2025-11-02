@@ -1,0 +1,253 @@
+.artist-page {
+  position: relative;
+  min-height: 100vh;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+.artist-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 20px;
+  text-align: center;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 20px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.back-button:hover {
+  color: #fff;
+}
+
+.artist-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.artist-photo {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.artist-label {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #aaa;
+  margin-bottom: 5px;
+}
+
+.artist-name {
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.artist-tracks {
+  color: #aaa;
+  font-size: 18px;
+}
+
+.tracks-container {
+  max-width: 1200px;
+  margin: 20px auto 10px;
+  padding: 20px 20px 0px 20px;
+  background-color: #1f1f1f;;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.tracks-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+  padding-bottom: 10px;
+  text-align: left;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.track-card {
+  display: flex;
+  align-items: center;
+  background-color: #2a2a2a;
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition: background 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+
+.track-card:hover {
+  background-color: #434343;
+  transform: translateY(-2px);
+}
+
+.track-number {
+  width: 30px;
+  text-align: center;
+  color: #fff;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.track-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 16px;
+}
+
+.track-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.track-name {
+  color: #fff !important;
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+
+.track-artist {
+  color: #ccc !important;
+  font-size: 1.2rem; 
+  margin-top: 4px;
+}
+
+.no-tracks {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 40px;
+  text-align: center;
+  justify-content: center;
+}
+
+.albums-page-container {
+  padding: 10px 20px 20px;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  min-height: 50vh;
+  scroll-behavior: smooth;
+}
+
+.albums-page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .albums-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .albums-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .albums-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.albums-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1f1f1f;
+  padding: 1rem;
+  border-radius: 20px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: #fff;
+}
+
+.albums-card:hover {
+  transform: scale(1.03);
+  background-color: #2a2a2a;
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.05);
+}
+
+.albums-cover {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.albums-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.albums-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.albums-artist {
+  font-size: 0.95rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.albumsart-page-title {
+  margin-top: 25px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.no-albums {
+  color: #ffffff;
+  display: flex;
+  font-size: 20px;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0 40px;
+  text-align: center;
+  justify-content: center;
+}
