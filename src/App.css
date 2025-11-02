@@ -1,4 +1,15 @@
 /* Общий контейнер */
+body {
+  zoom: 0.8;
+}
+
+@supports not (zoom: 0.8) {
+  html {
+    transform: scale(0.8);
+    transform-origin: top center;
+  }
+}
+
 .app-container {
   display: flex;
   height: 100%;
